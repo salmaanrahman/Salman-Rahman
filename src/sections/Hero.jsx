@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { gsap, SplitText, useGSAP, prefersReducedMotion, BEZIER, EASE } from '../lib/motion'
 import { useStore, setStore, getStore } from '../lib/store'
 import { scrollToTarget } from '../lib/smooth'
-import { getImage } from '../lib/images'
 import { hero, person } from '../data/content'
 import Decrypt from '../components/Decrypt'
 import Magnetic from '../components/Magnetic'
@@ -22,8 +21,8 @@ export default function Hero() {
   const [idx, setIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const [glFailed, setGlFailed] = useState(false)
-  const im = getImage('portrait')
-  const cut = `${import.meta.env.BASE_URL}img/portrait-cut-862.webp`
+  const im = { ratio: 862 / 1024 }
+  const cut = `${import.meta.env.BASE_URL}img/hero-profile.png`
 
   // ---- WebGL projection room -------------------------------------------------
   useEffect(() => {

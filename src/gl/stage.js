@@ -1,6 +1,6 @@
 import {
   WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial, Mesh,
-  TextureLoader, NoColorSpace, LinearFilter, Vector2, Vector4,
+  TextureLoader, NoColorSpace, LinearFilter, Vector2, Vector3, Vector4,
 } from 'three'
 
 /**
@@ -31,6 +31,7 @@ const frag = /* glsl */ `
   uniform float uIntro;     // 0..1
   uniform float uScroll;    // 0..1 hero scrolled away
   uniform float uDpr;
+  uniform vec3 uBg, uPrimary, uPrimary2;
   varying vec2 vUv;
 
   float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -54,13 +55,13 @@ const frag = /* glsl */ `
     vec2 p = gl_FragCoord.xy;
     float H = uRes.y;
     float t = uTime;
-    vec3 orange = vec3(0.725, 0.831, 0.639); // palette 100 #B9D4A3
+    vec3 cyan = uPrimary2;
 
-    // --- Room: forest 900 with a soft 500 glow behind the subject --------
-    vec3 col = vec3(0.106, 0.180, 0.122);
+    // --- Room: themed background with a soft purple glow behind the subject --------
+    vec3 col = uBg;
     vec2 c = uRect.xy + uRect.zw * vec2(0.52, 0.62);
     float glow = exp(-pow(distance(p, c) / (H * 0.55), 2.0));
-    col += vec3(0.31, 0.475, 0.259) * glow * 0.22;
+    col += uPrimary * glow * 0.22;
 
     // Projector flicker while warming up, then a slow living shimmer.
     float warm = smoothstep(0.0, 0.35, uIntro);
@@ -82,7 +83,7 @@ const frag = /* glsl */ `
     beam += mote * cone * 1.4 * reach;
     // hot core at the lens
     float core = exp(-dist / (22.0 * uDpr));
-    col += orange * (beam * 0.42 + core * 1.1) * on;
+    col += cyan * (beam * 0.42 + core * 1.1) * on;
 
     // --- Portrait with the lens ---------------------------------------------
     vec2 uv = (p - uRect.xy) / uRect.zw;
@@ -106,11 +107,11 @@ const frag = /* glsl */ `
     col = mix(col, pc, alpha);
     // burn edge
     float edge = s.a * (smoothstep(n - 0.12, n, uIntro * 1.55 - 0.35 - (1.0 - uv.x) * 0.2) - reveal);
-    col += orange * edge * 1.6;
+    col += cyan * edge * 1.6;
 
     // Lens ring
     float ring = smoothstep(2.0 * uDpr, 0.0, abs(ld - uLensR)) * uLens;
-    col += orange * ring * 0.85;
+    col += cyan * ring * 0.85;
 
     // --- Film: vignette, grain, scroll fade ---------------------------------
     vec2 q = vUv - 0.5;
@@ -127,6 +128,10 @@ export function createStage(canvas, { src, ratio, reduced = false, getLayout }) 
   renderer.setPixelRatio(dpr)
   const scene = new Scene()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
+  const readColor = (name) => {
+    const values = getComputedStyle(document.documentElement).getPropertyValue(name).split(',').map(Number)
+    return new Vector3(...values.map((value) => value / 255))
+  }
 
   const u = {
     uMap: { value: null }, uReady: { value: 0 },
@@ -134,6 +139,7 @@ export function createStage(canvas, { src, ratio, reduced = false, getLayout }) 
     uLensPos: { value: new Vector2() }, uBeamDir: { value: new Vector2(0.8, 0.6) },
     uMouse: { value: new Vector2(-9999, -9999) }, uLens: { value: 0 }, uLensR: { value: 100 },
     uTime: { value: 0 }, uIntro: { value: reduced ? 1 : 0 }, uScroll: { value: 0 }, uDpr: { value: dpr },
+    uBg: { value: readColor('--gl-bg') }, uPrimary: { value: readColor('--gl-accent') }, uPrimary2: { value: readColor('--gl-accent2') },
   }
   const mesh = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: u, depthTest: false }))
   scene.add(mesh)
@@ -201,6 +207,14 @@ export function createStage(canvas, { src, ratio, reduced = false, getLayout }) 
   io.observe(canvas)
   const ro = new ResizeObserver(layout)
   ro.observe(canvas)
+  const readTheme = () => {
+    u.uBg.value.copy(readColor('--gl-bg'))
+    u.uPrimary.value.copy(readColor('--gl-accent'))
+    u.uPrimary2.value.copy(readColor('--gl-accent2'))
+  }
+  const themeObserver = new MutationObserver(readTheme)
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  window.addEventListener('themechange', readTheme)
   window.addEventListener('pointermove', onMove, { passive: true })
   canvas.parentElement.addEventListener('pointerleave', onLeave)
   layout()
@@ -215,6 +229,8 @@ export function createStage(canvas, { src, ratio, reduced = false, getLayout }) 
     start() { active = true },
     dispose() {
       cancelAnimationFrame(raf); io.disconnect(); ro.disconnect()
+      themeObserver.disconnect()
+      window.removeEventListener('themechange', readTheme)
       window.removeEventListener('pointermove', onMove)
       canvas.parentElement?.removeEventListener('pointerleave', onLeave)
       u.uMap.value?.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); renderer.dispose()

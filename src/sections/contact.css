@@ -1,4 +1,4 @@
-.ct { padding-bottom: 0; background: radial-gradient(ellipse at 20% 0%, rgb(127 166 106 / 0.08), transparent 55%), var(--bg); border-top: 1px solid var(--line); }
+.ct { padding-bottom: 0; background: radial-gradient(ellipse at 20% 0%, rgb(var(--primary2-rgb) / 0.08), transparent 55%), var(--bg); border-top: 1px solid var(--line); }
 .ct__title { font-size: clamp(3rem, 1.2rem + 7vw, 9.5rem); margin: var(--space-6) 0 var(--space-8); }
 .ct__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .ct__word { display: inline-block; will-change: transform; }
@@ -14,7 +14,7 @@
 }
 .ct__copy { min-height: 64px; padding: 0 1.3rem; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 550; overflow: hidden; }
 .ct__copy span { display: inline-flex; align-items: center; gap: 0.5rem; }
-.ct__copy:hover { background: rgb(238 245 230 / 0.09); box-shadow: inset 0 0 0 1px rgb(238 245 230 / 0.34); }
+.ct__copy:hover { background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .ct__list { display: grid; }
 .ct__list > div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); align-items: center; }
 .ct__list > div:first-child { border-top: 1px solid var(--line); }
@@ -34,4 +34,4 @@
   .ct__line:nth-child(2) { padding-left: 0; }
 }
 
-.ct__mail svg { order: 2; width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: var(--g50); color: var(--g900); flex: none; }
+.ct__mail svg { order: 2; width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: var(--primary2); color: var(--accent-ink); flex: none; }

@@ -11,7 +11,7 @@
 .cs__stage { grid-area: stage; position: relative; }
 .cs__stage::before {
   content: ''; position: absolute; inset: 12% 10% 22%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(238 245 230 / 0.05), transparent 70%); filter: blur(20px);
+  background: radial-gradient(ellipse, rgb(var(--surface-rgb) / 0.05), transparent 70%); filter: blur(20px);
 }
 .cs__canvas { display: block; width: calc(100% + 4vw); margin-inline: -2vw; aspect-ratio: 16 / 11.5; touch-action: pan-y; cursor: grab; }
 .cs__canvas:active { cursor: grabbing; }
@@ -57,12 +57,12 @@
 }
 .bar3d__p {
   --h: var(--a); position: relative; width: var(--w); height: calc(var(--hmax) * var(--h));
-  background: linear-gradient(180deg, var(--g300), var(--g500));
+  background: linear-gradient(180deg, var(--primary2), var(--primary));
   transform-origin: 50% 100%;
   animation: bar3d-grow 1.1s var(--ease-out) both;
 }
-.bar3d__p--after { --h: var(--b); background: linear-gradient(180deg, var(--g50), var(--g100)); animation-delay: 0.25s; }
-.bar3d__p--before { background: linear-gradient(180deg, var(--g500), var(--g700)); }
+.bar3d__p--after { --h: var(--b); background: linear-gradient(180deg, var(--primary2), var(--primary)); animation-delay: 0.25s; }
+.bar3d__p--before { background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 56%, var(--bg))); }
 .bar3d__p::before { /* top face */
   content: ''; position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--dz);
   background: inherit; filter: brightness(1.25);
@@ -73,7 +73,7 @@
   background: inherit; filter: brightness(0.62);
   transform-origin: 0 100%; transform: skewY(-45deg);
 }
-.bar3d__p b { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(238 245 230 / 0.25), transparent 60%); }
-.bar3d small { position: absolute; right: 0; bottom: 0; font-size: 0.72rem; font-weight: 600; color: var(--g100); letter-spacing: 0; }
+.bar3d__p b { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--surface-rgb) / 0.25), transparent 60%); }
+.bar3d small { position: absolute; right: 0; bottom: 0; font-size: 0.72rem; font-weight: 600; color: var(--primary2); letter-spacing: 0; }
 @keyframes bar3d-grow { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .bar3d__p { animation: none; } }

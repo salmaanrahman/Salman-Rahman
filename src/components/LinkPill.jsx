@@ -1,6 +1,16 @@
 import Icon, { linkIcon } from './Icon'
 
 export default function LinkPill({ link }) {
+  if (!link.href) {
+    return (
+      <button className={`link-pill link-pill--${link.kind}`} type="button" disabled aria-label={`${link.label} not provided yet`}>
+        <Icon name={linkIcon(link.kind)} />
+        <span className="roll"><span>{link.label}</span><span aria-hidden="true">{link.label}</span></span>
+        <span className="sr-only"> (link not provided yet)</span>
+      </button>
+    )
+  }
+
   return (
     <a className={`link-pill link-pill--${link.kind}`} href={link.href} target="_blank" rel="noopener noreferrer">
       <Icon name={linkIcon(link.kind)} />

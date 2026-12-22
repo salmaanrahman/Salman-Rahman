@@ -25,6 +25,7 @@ const glItems = obaknil.products.map((p) => {
     return { kind: 'phone', srcs: [largest(p.image2), largest(p.image)], ratio: (560 * 2 + 120) / (ph + 90) }
   }
   const r = getImage(p.image).ratio
+  if (p.kind === 'image') return { kind: 'image', srcs: [largest(p.image)], ratio: r }
   return { kind: 'desktop', srcs: [largest(p.image)], host: HOST[p.id], ratio: CW / (CW / r + BAR) }
 })
 
@@ -74,15 +75,15 @@ export default function Work() {
       <div className="wrap ws__head">
         <p className="kicker t-label">
           <span className="accent">01</span> Latest work <span className="kicker__rule" />
-          <span className="ws__now"><i aria-hidden="true" /> Currently building at {obaknil.company}</span>
+          <span className="ws__now"><i aria-hidden="true" /> CURRENTLY BUILDING AT STS STARTUP</span>
         </p>
-        <RevealText as="h2" id="ws-title" className="t-h2">The platform I’m building: <span className="t-serif">one booking ecosystem, four products.</span></RevealText>
+        <RevealText as="h2" id="ws-title" className="t-h2">StunnerAlert</RevealText>
         <RevealBlock className="ws__lede">
           <p className="t-lede">{obaknil.lede}</p>
           <dl className="ws__facts">
-            <div><dt>Products</dt><dd>{N}</dd></div>
-            <div><dt>Live</dt><dd>{obaknil.products.filter((x) => x.status === 'Live').length}</dd></div>
-            <div><dt>Audiences</dt><dd>3</dd></div>
+            <div><dt>Products</dt><dd>30</dd></div>
+            <div><dt>Live</dt><dd>16</dd></div>
+            <div><dt>Under Development</dt><dd>14</dd></div>
           </dl>
           <p className="t-label">{obaknil.kicker}</p>
         </RevealBlock>
@@ -90,7 +91,7 @@ export default function Work() {
 
       <div className="wrap ws__body">
         <div className="ws__side">
-          <ol className="ws__list" aria-label="Obaknil products">
+          <ol className="ws__list" aria-label="StunnerAlert products">
             {obaknil.products.map((x, i) => (
               <li key={x.id}>
                 <button className={`ws__item ${i === active ? 'is-active' : ''} ${i === hover ? 'is-hover' : ''}`} onClick={() => setActive(i)} aria-pressed={i === active}

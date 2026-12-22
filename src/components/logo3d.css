@@ -19,11 +19,12 @@
 }
 /* Extrusion: silhouettes in a darkened brand colour, deeper = darker */
 .logo3d__layer:not(:last-child) * {
-  fill: color-mix(in srgb, var(--brand) calc(62% - var(--k) * 10%), #050a06) !important;
+  fill: color-mix(in srgb, var(--brand) calc(62% - var(--k) * 10%), var(--bg-sunk)) !important;
   stroke: none !important;
 }
 /* Front face: the official logo in its real colours, with a soft brand glow */
 .logo3d__layer:last-child { filter: drop-shadow(0 0 calc(var(--s) * 0.22) color-mix(in srgb, var(--brand) 45%, transparent)); }
+.logo3d--github .logo3d__layer:last-child path { fill: var(--github-mark); }
 @keyframes logo3d-sway {
   0%, 100% { rotate: y -22deg; }
   50% { rotate: y 22deg; }

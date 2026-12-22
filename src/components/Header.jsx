@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore, setStore } from '../lib/store'
 import { scrollToTarget, getLenis } from '../lib/smooth'
-import { person } from '../data/content'
+import { person, portfolioName } from '../data/content'
 import Icon from './Icon'
 import './nav.css'
 
@@ -41,8 +41,8 @@ export default function Header() {
   return (
     <header className={`hdr ${onHero && !menuOpen ? 'stage-dark' : ''} ${menuOpen ? 'is-over-menu' : ''} ${solid ? 'is-solid' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}>
       <div className="hdr__inner wrap">
-        <a href="#top" className="hdr__brand" onClick={(e) => { e.preventDefault(); scrollToTarget(0) }} aria-label={`${person.name}, back to top`}>
-          <b><span>{person.name}</span><span aria-hidden="true">{person.name}</span></b>
+        <a href="#top" className="hdr__brand" onClick={(e) => { e.preventDefault(); scrollToTarget(0) }} aria-label={`${portfolioName}, back to top`}>
+          <b><span>{portfolioName}</span><span aria-hidden="true">{portfolioName}</span></b>
         </a>
 
         <div className="hdr__right">

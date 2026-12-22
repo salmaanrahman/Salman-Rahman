@@ -31,4 +31,4 @@ export default function Icon({ name, size = 16, ...rest }) {
 
 export const linkIcon = (kind) => ({ live: 'live', figma: 'figma', case: 'case' }[kind] || 'arrow')
 
-export const socialIcon = (label) => ({ LinkedIn: 'linkedin', Behance: 'behance', GitHub: 'github' }[label])
+export const socialIcon = (label) => ({ LinkedIn: 'linkedin', Behance: 'behance', GitHub: 'github', Dribbble: 'arrow' }[label])

@@ -1,4 +1,4 @@
-# Nafiz Imtiaz — Portfolio (v2)
+# Salman Rahman Portfolio
 
 Concept: **"I look closer."** A cinematic projection room. A film-leader countdown loads the site, then a projector beam (WebGL) burns the portrait in, with a grainy double-exposure echo and a magnifying lens that follows the pointer.
 

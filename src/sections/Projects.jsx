@@ -76,14 +76,14 @@ export default function Projects() {
               initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -12, filter: 'blur(4px)', transition: { duration: 0.18 } }} transition={{ duration: 0.5, ease: BEZIER.out }}>
               <h3 className="pj-s__title">{p.title}{p.live && <span className="chip chip--live">Live</span>}</h3>
-              <p className="pj-s__type">{p.type}<span> — {p.summary}</span></p>
+              <p className="pj-s__type">{p.type}{p.summary && <span> — {p.summary}</span>}</p>
             </motion.div>
           </AnimatePresence>
         </div>
         <div className="pj-s__actions">
           <button className="pj-s__arrow" onClick={() => step(-1)} aria-label="Previous project"><Icon name="left" size={18} /></button>
           <button className="pj-s__arrow" onClick={() => step(1)} aria-label="Next project"><Icon name="right" size={18} /></button>
-          <button className="link-pill link-pill--case" onClick={(e) => setOpen({ i: active, origin: originOf(e) })}><Icon name="plus" /><span className="roll"><span>View project</span><span aria-hidden="true">View project</span></span></button>
+          <button className="link-pill link-pill--case" onClick={(e) => setOpen({ i: active, origin: originOf(e) })}><Icon name="plus" /><span className="roll"><span>View Details</span><span aria-hidden="true">View Details</span></span></button>
         </div>
       </div>
 

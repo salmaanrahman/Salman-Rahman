@@ -15,7 +15,7 @@ import { prewarmTexture, precompile } from './warm'
  * palette rim, a glare sweeps across it, and a packet of bookings races down its cable.
  */
 
-const PAL = { g900: '#1b2e1f', g700: '#2d4a32', g500: '#4f7942', g300: '#7fa66a', g100: '#b9d4a3', g50: '#eef5e6' }
+const PAL = { g900: '#0b0d12', g700: '#171a23', g500: '#7c5cff', g300: '#5fe1ff', g100: '#5fe1ff', g50: '#ebf0ff' }
 const lin = (hex) => new Color().setStyle(hex)
 
 const screenVert = /* glsl */ `
@@ -165,6 +165,14 @@ async function browserCanvas(src, host) {
   x.restore()
   return c
 }
+async function imageCanvas(src) {
+  const img = await loadImg(src)
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height
+  const x = c.getContext('2d')
+  x.save(); rr(x, 0, 0, c.width, c.height, Math.round(c.width * 0.01625)); x.clip()
+  x.drawImage(img, 0, 0); x.restore()
+  return c
+}
 async function phonesCanvas(srcs) {
   const imgs = await Promise.all(srcs.map(loadImg))
   const pw = 560, ph = Math.round(pw * imgs[0].height / imgs[0].width) + 32
@@ -229,7 +237,7 @@ export function createEcosystem(canvas, items, { labels = [], onPick, onSelect, 
     glow.position.z = -0.08
     g.add(glow, mesh)
     world.add(g)
-    const make = it.kind === 'phone' ? phonesCanvas(it.srcs) : browserCanvas(it.srcs[0], it.host)
+    const make = it.kind === 'phone' ? phonesCanvas(it.srcs) : it.kind === 'image' ? imageCanvas(it.srcs[0]) : browserCanvas(it.srcs[0], it.host)
     make.then((cv) => {
       const t = track(new CanvasTexture(cv)); t.colorSpace = SRGBColorSpace; t.anisotropy = aniso; t.minFilter = LinearMipmapLinearFilter
       u.uMap.value = t

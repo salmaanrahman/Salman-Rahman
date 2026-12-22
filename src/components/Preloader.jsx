@@ -8,8 +8,8 @@ const BANDS = ['g700', 'g500', 'g300', 'g100'] // trail behind the 900 base as i
 
 /**
  * Smooth loader: an eased counter and progress line driven by real loading progress
- * (fonts + first-fold imagery). It exits as a palette stack: the forest-900 sheet
- * lifts away and the 700 → 100 bands follow it up, each with a rounded edge.
+ * (fonts + first-fold imagery). It exits as a palette stack: the base sheet
+ * lifts away and the accent bands follow it up, each with a rounded edge.
  */
 export default function Preloader() {
   const root = useRef(null)
@@ -91,14 +91,14 @@ export default function Preloader() {
     return () => { gsap.ticker.remove(tick); clearTimeout(bail) }
   }, [])
 
-  const name = 'Nafiz Imtiaz'
+  const name = 'Salman Af Rahman'
   return (
-    <div ref={root} className="pl" role="status" aria-live="polite" aria-label="Loading Nafiz Imtiaz portfolio">
+    <div ref={root} className="pl" role="status" aria-live="polite" aria-label="Loading Salman Af Rahman portfolio">
       {BANDS.map((b, i) => <span key={b} className="pl__band" style={{ background: `var(--${b})`, zIndex: BANDS.length - i }} aria-hidden="true" />)}
       <div className="pl__sheet pl__sheet--base">
         <div className="pl__content">
           <p className="pl__meta pl__meta--tl">Portfolio · 2026</p>
-          <p className="pl__meta pl__meta--tr">UI/UX Designer · Dhaka</p>
+          <p className="pl__meta pl__meta--tr">UI/UX Designer · Dhaka, Bangladesh</p>
           <p className="pl__name" aria-hidden="true">
             {[...name].map((c, i) => <span className="pl__name-m" key={i}><span className="pl__name-c">{c === ' ' ? ' ' : c}</span></span>)}
           </p>

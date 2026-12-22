@@ -4,7 +4,6 @@ import { prefersReducedMotion, BEZIER } from '../lib/motion'
 import { useGlGate } from '../lib/hooks'
 import { getImage } from '../lib/images'
 import { caseStudies } from '../data/content'
-import { LinkRow } from '../components/LinkPill'
 import { RevealText } from '../components/Reveal'
 import Counter from '../components/Counter'
 import Img from '../components/Img'
@@ -57,7 +56,17 @@ function Panel({ c, i }) {
       <motion.p className="cs__sub t-serif" variants={fade}>{c.subtitle}</motion.p>
       <motion.p className="t-body" variants={fade}>{c.highlight}</motion.p>
       <motion.div variants={fade}><Facts c={c} /></motion.div>
-      <motion.div variants={fade}><LinkRow links={c.links} /></motion.div>
+      <motion.div variants={fade}>
+        <div className="link-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+          {c.links.map((link) => (
+            <a key={link.href} className="btn btn--behance link-pill link-pill--case" href={link.href} target="_blank" rel="noreferrer">
+              <Icon name="case" />
+              <span className="roll"><span>{link.label}</span><span aria-hidden="true">{link.label}</span></span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
+      </motion.div>
       <span className="sr-only">Case study {i + 1} of {N}</span>
     </motion.div>
   )
@@ -98,7 +107,7 @@ export default function CaseStudies() {
       <div className="wrap cs__grid">
         <div className="cs__head">
           <p className="kicker t-label"><span className="accent">02</span> Case studies <span className="kicker__rule" /> Behance</p>
-          <RevealText as="h2" id="cs-title" className="t-h2">Five problems, <span className="t-serif accent">looked at closely.</span></RevealText>
+          <RevealText as="h2" id="cs-title" className="t-h2">Four problems, <span className="t-serif accent">looked at closely.</span></RevealText>
         </div>
 
         <div className="cs__body" aria-live="polite">

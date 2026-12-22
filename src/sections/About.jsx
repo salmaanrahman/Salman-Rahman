@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { gsap, useGSAP, prefersReducedMotion, isFinePointer, BEZIER } from '../lib/motion'
 import Logo3D, { hasLogo } from '../components/Logo3D'
-import { person, stats, experience, education, publications, certifications, languages, competencies, tools } from '../data/content'
+import { person, stats, experience, education, publications, extraCurricularActivities, languages, competencies, tools } from '../data/content'
 import { RevealBlock } from '../components/Reveal'
 import Counter from '../components/Counter'
 import VelocityMarquee from '../components/VelocityMarquee'
@@ -75,8 +75,7 @@ export default function About() {
           </p>
           <figure className="ab__portrait">
             <span className="ab__halo" aria-hidden="true" />
-            <img src={`${import.meta.env.BASE_URL}img/about-cut-1085.webp`}
-              srcSet={`${import.meta.env.BASE_URL}img/about-cut-640.webp 640w, ${import.meta.env.BASE_URL}img/about-cut-1085.webp 1085w`}
+            <img src={`${import.meta.env.BASE_URL}img/About.png`}
               sizes="(min-width: 900px) 34vw, 80vw" width="1085" height="1450" loading="lazy" decoding="async"
               alt={`${person.fullName} in profile, wearing a rust-orange shirt and glasses`} />
             <figcaption className="ab__cap t-label"><span className="accent">●</span> {person.fullName} · {person.role}</figcaption>
@@ -95,6 +94,7 @@ export default function About() {
         <div className="ab__grid">
           <div className="ab__exp">
             <h3 className="t-label ab__h">Experience</h3>
+            <p className="t-body">Professional experience and current role.</p>
             {experience.map((e, i) => (
               <div className={`ab__job ${open === i ? 'is-open' : ''}`} key={e.role}>
                 <button className="ab__job-head" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
@@ -119,7 +119,8 @@ export default function About() {
             <div>
               <h3 className="t-label ab__h">Education</h3>
               <p className="ab__big">{education.degree}</p>
-              <p className="t-body">{education.school} · {education.year}</p>
+              <p className="t-body">CGPA: {education.cgpa}</p>
+              <p className="t-body">Institution: {education.institution} · Graduation: {education.graduation}</p>
             </div>
             <div>
               <h3 className="t-label ab__h">Publications</h3>
@@ -127,8 +128,9 @@ export default function About() {
             </div>
             <div className="ab__two">
               <div>
-                <h3 className="t-label ab__h">Certifications</h3>
-                <ul className="ab__ul">{certifications.map((c) => <li key={c.title}>{c.title} <span>— {c.by}</span></li>)}</ul>
+                <h3 className="t-label ab__h">Extra-Curricular Activities</h3>
+                <p className="t-body">{extraCurricularActivities.description}</p>
+                <ul className="ab__ul">{extraCurricularActivities.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul>
               </div>
               <div>
                 <h3 className="t-label ab__h">Languages</h3>

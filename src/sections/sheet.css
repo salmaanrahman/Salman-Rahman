@@ -1,5 +1,5 @@
 .sheet { position: fixed; inset: 0; z-index: var(--z-sheet); display: grid; place-items: center; padding: var(--gutter); will-change: clip-path; }
-.sheet__scrim { position: absolute; inset: 0; background: var(--g900); cursor: zoom-out; }
+.sheet__scrim { position: absolute; inset: 0; background: var(--scrim); cursor: zoom-out; }
 .sheet__panel {
   position: relative; width: min(1280px, 100%); max-height: calc(100svh - 2 * var(--gutter)); overflow: auto;
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: var(--space-6); align-items: center;
@@ -12,10 +12,10 @@
 .sheet__line { overflow: hidden; padding: 6px; margin: -6px; }
 .sheet__close {
   position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; display: grid; place-items: center;
-  width: 44px; height: 44px; border-radius: 50%; background: var(--g100); color: var(--g900);
+  width: 44px; height: 44px; border-radius: 50%; background: var(--primary2); color: var(--accent-ink);
   transition: background 0.3s;
 }
-.sheet__close:hover { background: var(--g50); }
+.sheet__close:hover { background: var(--primary); }
 @media (max-width: 1023px) {
   .sheet__panel { grid-template-columns: 1fr; padding: var(--space-3); }
   .sheet__info { padding: 0 var(--space-3) var(--space-3); }

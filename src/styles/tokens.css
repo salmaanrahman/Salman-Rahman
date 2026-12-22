@@ -64,41 +64,86 @@
 }
 
 
-/* ---------- One theme: Forest Green palette (900 → 50) ----------
-   900 #1B2E1F · 700 #2D4A32 · 500 #4F7942 · 300 #7FA66A · 100 #B9D4A3 · 50 #EEF5E6
-   Every colour on the site is one of these six, or one of them at an opacity. */
+/* ---------- Theme palette ---------- */
 :root {
   color-scheme: dark;
-  --g900: #1b2e1f;
-  --g700: #2d4a32;
-  --g500: #4f7942;
-  --g300: #7fa66a;
-  --g100: #b9d4a3;
-  --g50: #eef5e6;
-  /* Deeper shades mixed only from the palette, for intensity */
-  --g950: color-mix(in srgb, var(--g900) 62%, #000);
-  --g500-deep: color-mix(in srgb, var(--g500) 72%, var(--g900));
+  --bg: #0b0d12;
+  --panel: rgba(255,255,255,0.06);
+  --panel2: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.12);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.68);
+  --muted2: rgba(255,255,255,0.55);
+  --primary: #7c5cff;
+  --primary2: #5fe1ff;
+  --hero-gradient: linear-gradient(90deg, #7964FF 0%, #59C4FA 100%);
+  --github-mark: #ffffff;
+  --shadow: 0 18px 55px rgba(0,0,0,0.42);
 
-  --bg: var(--g900);
-  --charcoal: color-mix(in srgb, var(--g700) 42%, var(--g900));
-  --bg-elev: color-mix(in srgb, var(--g700) 70%, var(--g900));
-  --bg-sunk: color-mix(in srgb, var(--g900) 80%, #000);
-  --ink: var(--g50);
-  --ink-2: rgb(238 245 230 / 0.74);
-  --ink-3: rgb(238 245 230 / 0.52);
-  --line: rgb(238 245 230 / 0.1);
-  --line-strong: rgb(238 245 230 / 0.22);
-  --accent: var(--g300);
-  --accent-hi: var(--g100);
-  --accent-ink: var(--g900);
-  --accent-soft: rgb(127 166 106 / 0.14);
-  --live: var(--g100);
-  --shadow-1: 0 1px 2px rgb(10 20 12 / 0.4), 0 8px 24px -12px rgb(10 20 12 / 0.6);
-  --shadow-2: 0 2px 6px rgb(10 20 12 / 0.4), 0 50px 100px -30px rgb(10 20 12 / 0.9);
-  --frame: var(--g700);
-  --scrim: rgb(27 46 31 / 0.86);
-  --gl-bg: 27, 46, 31;
-  --gl-accent: 127, 166, 106;
+  --bg-rgb: 11 13 18;
+  --surface-rgb: 255 255 255;
+  --primary-rgb: 124 92 255;
+  --primary2-rgb: 95 225 255;
+  --charcoal: #11141c;
+  --bg-elev: #151923;
+  --bg-sunk: #080a0f;
+  --g900: var(--bg);
+  --g950: #080a0f;
+  --g700: #171a23;
+  --g500: var(--primary);
+  --g500-deep: color-mix(in srgb, var(--primary) 72%, var(--bg));
+  --g300: var(--primary2);
+  --g100: var(--primary2);
+  --g50: var(--text);
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted2);
+  --line: var(--border);
+  --line-strong: rgba(255,255,255,0.22);
+  --accent: var(--primary);
+  --accent-hi: var(--primary2);
+  --accent-ink: #0b0d12;
+  --accent-soft: rgb(var(--primary-rgb) / 0.14);
+  --live: var(--primary2);
+  --shadow-1: 0 8px 24px rgba(0,0,0,0.24);
+  --shadow-2: var(--shadow);
+  --frame: var(--border);
+  --scrim: rgba(11,13,18,0.88);
+  --gl-bg: 11, 13, 18;
+  --gl-accent: 124, 92, 255;
+  --gl-accent2: 95, 225, 255;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7fb;
+  --panel: rgba(0,0,0,0.04);
+  --panel2: rgba(0,0,0,0.06);
+  --border: rgba(0,0,0,0.10);
+  --text: rgba(0,0,0,0.88);
+  --muted: rgba(0,0,0,0.62);
+  --muted2: rgba(0,0,0,0.50);
+  --shadow: 0 16px 40px rgba(0,0,0,0.14);
+  --github-mark: #24292f;
+
+  --bg-rgb: 247 247 251;
+  --surface-rgb: 0 0 0;
+  --charcoal: #f0f0f6;
+  --bg-elev: #ffffff;
+  --bg-sunk: #ececf2;
+  --g900: var(--bg);
+  --g950: #f0f0f6;
+  --g700: #e8e8f0;
+  --ink: var(--text);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted2);
+  --line: var(--border);
+  --line-strong: rgba(0,0,0,0.18);
+  --accent-ink: #0b0d12;
+  --shadow-1: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-2: var(--shadow);
+  --scrim: rgba(247,247,251,0.88);
+  --gl-bg: 247, 247, 251;
 }
 
 .stage-dark { --bg: var(--g900); }

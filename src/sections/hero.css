@@ -26,9 +26,23 @@
   font-size: clamp(3rem, 1rem + 5.6vw, 7.4rem);
   line-height: 0.95;
   white-space: nowrap;
-  text-shadow: 0 2px 40px rgb(27 46 31 / 0.6);
+  background: var(--hero-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 40px rgb(0 0 0 / 0.35);
 }
-.hero__char { display: inline-block; }
+.hero__char {
+  display: inline-block;
+  background: inherit;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero__title,
+.hero__title .hero__char {
+  background: none;
+  -webkit-text-fill-color: #FFFFFF;
+  color: #FFFFFF;
+}
 .hero__role {
   margin-top: clamp(1rem, 0.6rem + 1vw, 1.6rem);
   font-family: var(--font-sans); font-size: clamp(0.78rem, 0.7rem + 0.3vw, 1.02rem);
@@ -44,8 +58,8 @@
 }
 .hero__cta-icon {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--g50); color: var(--g900);
-  box-shadow: 0 2px 8px rgb(18 31 21 / 0.35);
+  background: var(--primary2); color: var(--accent-ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
   transition: transform 0.5s var(--ease-out);
 }
 .hero__cta-icon svg { transition: transform 0.5s var(--ease-out); }
@@ -53,7 +67,7 @@
 .hero__cta:hover .hero__cta-icon svg { transform: rotate(45deg); }
 
 .hero__statement { align-self: center; width: min(26ch, 30vw); margin-top: -6vh; }
-.hero__say { font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.75rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; text-shadow: 0 2px 24px rgb(27 46 31 / 0.7); }
+.hero__say { font-size: clamp(1.15rem, 0.8rem + 0.9vw, 1.75rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; text-shadow: 0 2px 24px rgb(0 0 0 / 0.3); }
 .hero__say > span { display: inline-block; white-space: pre; }
 .hero__lead { color: var(--accent-hi); font-weight: 600; }
 
@@ -95,14 +109,14 @@
 .pj__lens { position: absolute; left: 92.7%; top: 67.7%; width: 2px; height: 2px; }
 .pj__glow {
   position: absolute; left: 92.7%; top: 67.7%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, var(--g50), var(--g100) 35%, var(--g500));
-  box-shadow: 0 0 14px var(--g100), 0 0 44px 6px rgb(185 212 163 / 0.35);
+  background: radial-gradient(circle at 40% 40%, var(--primary2), var(--primary) 55%, var(--primary2));
+  box-shadow: 0 0 14px var(--primary2), 0 0 44px 6px rgb(var(--primary2-rgb) / 0.35);
 }
 /* The pulse is the stronger glow fading in and out on its own layer (opacity runs on
    the compositor), instead of animating box-shadow, which repaints every frame. */
 .pj__glow::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 0 18px var(--g100), 0 0 64px 10px rgb(185 212 163 / 0.45);
+  box-shadow: 0 0 18px var(--primary2), 0 0 64px 10px rgb(var(--primary2-rgb) / 0.45);
   opacity: 0; animation: pj-pulse 3.2s ease-in-out infinite;
 }
 @keyframes pj-pulse { 50% { opacity: 1; } }
@@ -119,7 +133,7 @@
   .hero__statement {
     position: absolute; left: var(--gutter); right: var(--gutter); bottom: 6.5rem; width: auto; margin: 0;
     padding: 1rem 1.1rem; border-radius: var(--radius-m);
-    background: rgb(27 46 31 / 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgb(var(--bg-rgb) / 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: inset 0 0 0 1px var(--line);
   }
   .hero__say { font-size: 1.05rem; }

@@ -3,7 +3,7 @@ import { live } from '../lib/offscreen'
 import './gradient.css'
 
 /**
- * Interactive palette gradient: four soft fields of forest 500/300/700/100 drift slowly
+ * Interactive palette gradient: four soft purple and cyan fields drift slowly
  * and lean toward the pointer at different depths (parallax), with a light spotlight
  * that follows the cursor inside the section. Pure CSS gradients moved with
  * transforms: no canvas, no filters, so it costs almost nothing and it stops when off screen.

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import { useDhakaTime } from '../lib/hooks'
 import { scrollToTarget } from '../lib/smooth'
-import { person } from '../data/content'
+import { person, portfolioName } from '../data/content'
 import Magnetic from '../components/Magnetic'
 import Icon from '../components/Icon'
 import Logo3D from '../components/Logo3D'
@@ -76,7 +76,7 @@ export default function Contact() {
       </div>
 
       <footer className="ft wrap">
-        <p>© 2026 {person.fullName}. Designed and built by hand.</p>
+        <p>© 2026 {portfolioName} · {person.fullName}. Designed and built by hand.</p>
         <button className="ft__top u-link" onClick={() => scrollToTarget(0)}>Back to top ↑</button>
       </footer>
     </section>

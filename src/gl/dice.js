@@ -135,7 +135,7 @@ export function createDice(canvas, items, { onActive, reduced = false, autoplay 
   pivot.add(die)
   scene.add(pivot)
 
-  const bg = new Color().setStyle(getComputedStyle(document.documentElement).getPropertyValue('--g700').trim() || '#2d4a32')
+  const bg = new Color().setStyle(getComputedStyle(document.documentElement).getPropertyValue('--g700').trim() || '#171a23')
   const loader = new TextureLoader()
   const aniso = renderer.capabilities.getMaxAnisotropy()
   const N = items.length

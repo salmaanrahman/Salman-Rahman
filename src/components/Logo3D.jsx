@@ -47,7 +47,7 @@ export default function Logo3D({ name, size = 28, className = '' }) {
   }
   const leave = () => { ref.current?.style.removeProperty('--lx'); ref.current?.style.removeProperty('--ly') }
   return (
-    <span ref={ref} className={`logo3d ${className}`} style={{ '--s': `${size}px`, '--brand': BRAND[k] }} onPointerMove={move} onPointerLeave={leave} aria-hidden="true">
+    <span ref={ref} className={`logo3d ${k === 'GitHub' ? 'logo3d--github' : ''} ${className}`} style={{ '--s': `${size}px`, '--brand': BRAND[k] }} onPointerMove={move} onPointerLeave={leave} aria-hidden="true">
       <span className="logo3d__rig">
         {Array.from({ length: DEPTH }, (_, i) => (
           <svg key={i} viewBox={vb} preserveAspectRatio="xMidYMid meet" className="logo3d__layer" style={{ '--k': DEPTH - 1 - i }}

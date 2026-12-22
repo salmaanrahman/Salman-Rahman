@@ -23,6 +23,10 @@ const circle = (o, r) => `circle(${r}px at ${o.x}px ${o.y}px)`
  */
 export default function ProjectSheet({ project, origin, onClose }) {
   const ref = useRef(null)
+  const links = project?.links ?? (project ? [
+    { kind: 'figma', label: 'Design Link', href: project.designUrl },
+    { kind: 'live', label: 'Live Link', href: project.liveUrl },
+  ] : [])
   const o = origin ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 }
   const R = Math.hypot(Math.max(o.x, window.innerWidth - o.x), Math.max(o.y, window.innerHeight - o.y)) + 20
   useEffect(() => {
@@ -68,7 +72,7 @@ export default function ProjectSheet({ project, origin, onClose }) {
                 <p className="t-label" key="a">{project.type}</p>,
                 <h3 id="sheet-title" className="t-h3" key="b">{project.title}</h3>,
                 <p className="t-body" key="c">{project.summary} {project.detail}</p>,
-                <LinkRow links={project.links} key="d" />,
+                <LinkRow links={links} key="d" />,
               ].map((el) => (
                 <div key={el.key} className="sheet__line">
                   <motion.div variants={{ hide: { y: '115%' }, show: { y: 0, transition: { duration: 0.8, ease: BEZIER.out } } }}>{el}</motion.div>
