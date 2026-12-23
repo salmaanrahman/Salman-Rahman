@@ -12,7 +12,7 @@ export const person = {
   email: 'sr24salman@gmail.com',
   phone: '+8801637571352',
   phoneHref: 'tel:+8801637571352',
-  resume: 'Nafiz_Imtiaz_UI_UX_Designer_Resume.pdf',
+  resume: 'Salman_Resume.pdf',
   intro:
     'Research-driven UI/UX Designer and Computer Science graduate with nearly two years of combined full-time experience. I translate real user behaviour into intuitive, conversion-focused digital experiences, using Figma to design and HTML to build interactive front-end prototypes. My technical background allows me to bridge design and development, turning ideas into functional, user-centred products.',
   summary:
